@@ -1,0 +1,277 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+text-decoration:none;
+list-style:none;
+}
+
+/* VARIÁVEIS */
+:root{
+--cor-fundo:#fefefeb4;
+--cor-primaria:#49724a;
+--cor-secundaria:#e0d4d4;
+--radius:8px;
+--transition:.4s ease;
+}
+
+/* BACKGROUNDS DINÂMICOS */
+
+.masculino{
+background:url('./imagens/img-bg-menino.jfif') center/cover no-repeat fixed;
+}
+
+.feminino{
+background:url('./imagens/img-bg-menina.png') center/cover no-repeat fixed;
+}
+
+.padrao{
+background:url('./imagens/img-bg-padrao.png') center/cover no-repeat fixed;
+}
+
+/* BODY */
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+
+background:url('./imagens/img-bg-padrao.png') center/cover no-repeat fixed;
+background-color:#80808048;
+
+transition: .6s ease;
+
+min-height: 100vh;
+display: flex;
+margin: 60px 10px;
+}
+
+/* CONTAINER PRINCIPAL */
+
+main{
+width:100%;
+max-width: 700px;
+height: 100%;
+margin: 0 auto;
+border-radius:var(--radius);
+box-shadow:
+0 2px 4px rgba(0,0,0,0.05),
+0 10px 25px rgba(0,0,0,0.08);
+transition:var(--transition);
+}
+
+/* FORM */
+
+form{
+position:relative;
+width:100%;
+}
+
+/* TIPOGRAFIA */
+
+h1{
+font-size:22px;
+text-align:center;
+}
+
+h2{
+font-size:20px;
+margin-top:10px;
+text-align:center;
+}
+
+p{
+margin:20px 0px 0px 0px;
+}
+
+/* PROGRESS */
+
+.container-progress{
+display:flex;
+flex-direction:column;
+gap:12px;
+
+padding:20px;
+
+background:var(--cor-fundo);
+border-radius:var(--radius) var(--radius) 0 0;
+}
+
+.progress-bar{
+width:100%;
+height:8px;
+
+background:#bfbbbb52;
+border-radius:5px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0;
+
+background:var(--cor-primaria);
+
+transition:width .35s ease;
+}
+
+.progress-text{
+font-size:14px;
+color:var(--cor-primaria);
+}
+
+/* FIELDSET */
+
+fieldset{
+width:100%;
+padding: 20px;
+border:none;
+background:var(--cor-fundo);
+border-radius:0 0 var(--radius) var(--radius);
+box-shadow:
+0 1px 2px rgba(0,0,0,.18),
+0 6px 12px rgba(0,0,0,.12);
+}
+
+/* FORM ELEMENTS */
+
+label{
+display:block;
+margin:20px 0px 0px 10px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea{
+
+width:100%;
+
+padding:14px;
+
+border-radius:6px;
+border:1px solid #ddd;
+
+transition:border .2s ease;
+}
+
+input:focus,
+textarea:focus{
+outline:none;
+border-color:var(--cor-primaria);
+}
+
+/* TEXTAREA */
+
+.observacoes{
+height:110px;
+}
+
+/* BOTÕES */
+
+button{
+width:130px;
+height:40px;
+
+border:none;
+border-radius:var(--radius);
+
+cursor:pointer;
+
+transition:var(--transition);
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+/* STEP 1 */
+
+.buttons.step1{
+display:flex;
+justify-content:center;
+}
+
+.buttons.step1 button{
+background:var(--cor-primaria);
+color:#fff;
+}
+
+/* NAVEGAÇÃO DOS STEPS */
+
+.button-step{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+.proximo,
+.enviar{
+background:var(--cor-primaria);
+color:#fff;
+}
+
+.voltar{
+background:var(--cor-secundaria);
+}
+
+/* ANIMAÇÕES OCULTAR / EXIBIR */
+
+.ocultar{
+visibility:hidden;
+opacity:0;
+height:0;
+transform:translateY(-10px);
+transition:opacity .4s ease,
+transform .4s ease;
+}
+
+.exibir{
+visibility:visible;
+opacity:1;
+height:auto;
+padding:5px;
+background:#ffffffb5;
+border-radius: 8px;
+box-shadow:
+0 1px 2px rgba(0,0,0,0.05),
+0 6px 12px rgba(0,0,0,0.06);
+
+transform:translateY(0);
+
+transition:opacity .4s ease,
+transform .4s ease;
+}
+
+/* DADOS DOS PAIS */
+
+.dados-pais{
+margin-bottom:30px;
+}
+
+/* STEPS DO FORMULÁRIO */
+
+.step{
+position:absolute;
+
+width:100%;
+
+display:none;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:opacity .35s ease;
+}
+
+.step.active{
+display:block;
+opacity:1;
+pointer-events:auto;
+}
+
+#sucesso {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
